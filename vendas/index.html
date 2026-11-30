@@ -261,7 +261,25 @@
             Um curso de autoconhecimento e discernimento espiritual, baseado na tradição dos Padres do Deserto e na compreensão cristã das virtudes e dos vícios.
         </p>
 
-        <a href="https://pay.kiwify.com.br/VM8Nybz" class="btn-cta" target="_blank">
+    <!-- Container do vídeo -->
+        <iframe
+            id="youtube-player"
+            width="100%"
+            height="100%"
+            src="https://www.youtube.com/embed/mGF_xjzjvtY?enablejsapi=1&origin=https://holtzsergio-creator.github.io&rel=0"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+            style="width: 100%; aspect-ratio: 16 / 9; border-radius: 16px;">
+        </iframe>
+
+    <!-- Botão da Kiwify, inicialmente escondido -->
+        <a  href="https://pay.kiwify.com.br/VM8Nybz"
+            id="btn-turma-fundadora"
+            class="btn-cta"
+            target="_blank"
+            style="display: none;">
             Quero fazer parte da Turma Fundadora
         </a>
 
@@ -358,11 +376,11 @@
         <div class="secao">
             <h2>O investimento</h2>
             <div class="preco">
-                <div class="valor">R$ [VALOR]</div>
-                <div class="parcelamento">ou em até [X]x de R$ [VALOR]</div>
+                <div class="valor">R$ 397,00</div>
+                <div class="parcelamento">ou em até 12x de R$ 41,06</div>
             </div>
             <p style="text-align: center; color: #5a4c3e;">
-                Acesso imediato após a confirmação do pagamento. Garantia de [X] dias, com reembolso integral se o curso não fizer sentido para você.
+                Acesso imediato após a confirmação do pagamento. Garantia de 7 dias, com reembolso integral se o curso não fizer sentido para você.
             </p>
             <a href="https://pay.kiwify.com.br/VM8Nybz" class="btn-cta" target="_blank">
                 Quero fazer parte da Turma Fundadora
@@ -423,5 +441,90 @@
         </div>
 
     </div>
+
+    <script>
+    // 1. Variáveis globais
+    var player;
+    var botao = document.getElementById('btn-turma-fundadora');
+    var jaRevelou = false;
+    var intervaloVerificacao;
+
+    // 2. Carrega a API do YouTube de forma assíncrona
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    // 3. Esta função é chamada automaticamente quando a API carrega
+    function onYouTubeIframeAPIReady() {
+        // Conecta-se ao iframe que JÁ EXISTE no HTML (id="youtube-player")
+        player = new YT.Player('youtube-player', {
+            events: {
+                'onReady': onPlayerReady,
+                'onStateChange': onPlayerStateChange
+            }
+        });
+    }
+
+    // 4. Quando o player estiver pronto
+    function onPlayerReady(event) {
+        console.log('Player do YouTube pronto.');
+    }
+
+    // 5. Monitora o estado do player (tocando, pausado, etc.)
+    function onPlayerStateChange(event) {
+        // Se o vídeo estiver tocando (state 1), inicia a verificação
+        if (event.data == YT.PlayerState.PLAYING) {
+            iniciarVerificacao();
+        } else {
+            // Se pausar ou parar, interrompe a verificação
+            clearInterval(intervaloVerificacao);
+        }
+    }
+
+    // 6. Inicia a verificação do tempo a cada 1 segundo
+    function iniciarVerificacao() {
+        if (jaRevelou) return;
+        clearInterval(intervaloVerificacao); // Evita múltiplos intervalos
+        intervaloVerificacao = setInterval(verificarProgresso, 1000);
+    }
+
+    // 7. Verifica se 80% do vídeo foi assistido
+    function verificarProgresso() {
+        if (jaRevelou || !player || typeof player.getDuration !== 'function') return;
+
+        var duracao = player.getDuration();
+        var tempoAtual = player.getCurrentTime();
+
+        // Se a duração ainda não carregou, ignora esta verificação
+        if (duracao === 0) return;
+
+        var porcentagem = (tempoAtual / duracao) * 100;
+        console.log('Progresso: ' + porcentagem.toFixed(1) + '%');
+
+        if (porcentagem >= 80) {
+            revelarBotao();
+            clearInterval(intervaloVerificacao);
+        }
+    }
+
+    // 8. Revela o botão com uma animação suave
+    function revelarBotao() {
+        if (jaRevelou) return;
+        jaRevelou = true;
+
+        botao.style.display = 'block';
+        botao.style.opacity = 0;
+        botao.style.transition = 'opacity 1s ease';
+
+        // Pequeno delay para a transição funcionar
+        setTimeout(function() {
+            botao.style.opacity = 1;
+        }, 50);
+
+        console.log('Botão revelado!');
+    }
+    </script>
+
 </body>
 </html>
