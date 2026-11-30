@@ -268,6 +268,7 @@ function exibirResultado(empatados, pontuacao, metodo) {
                     <span class="detalhe-item">🔥 Vício: ${tipo.vicio}</span>
                 </div>
 
+                ${gerarCTA()}
                 ${gerarBotoesCompartilhamento()}
             </div>
         `;
@@ -283,6 +284,7 @@ function exibirResultado(empatados, pontuacao, metodo) {
                     `).join('')}
                 </div>
                 <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #6f5f4e;">Explore o catálogo para conhecer todos os tipos e suas setas de movimento.</p>
+                ${gerarCTA()}
                 ${gerarBotoesCompartilhamento()}
             </div>
         `;
@@ -423,6 +425,7 @@ function carregarMeuTipo() {
                     <p style="margin-top: 1rem; font-style: italic; color: #6f5f4e;">
                         🌱 Sugestão de crescimento: ${tipo.virtude} – pratique a ${tipo.virtude.toLowerCase()} no seu dia a dia.
                     </p>
+                    ${gerarCTA()}
                     ${gerarBotoesCompartilhamento()}
                 </div>
             `;
@@ -438,6 +441,7 @@ function carregarMeuTipo() {
                         `).join('')}
                     </div>
                     <p>Explore o catálogo para conhecer todos eles.</p>
+                    ${gerarCTA()}
                     ${gerarBotoesCompartilhamento()}
                 </div>
             `;
@@ -593,6 +597,32 @@ function toggleSobre() {
         div.style.display = 'none';
     }
 }
+
+// ==============================================================
+// CTA PARA A PÁGINA DE VENDAS
+// ==============================================================
+
+function gerarCTA() {
+    return `
+        <div style="margin-top: 1.5rem; padding: 1.2rem; background: #f8f3ed; border-radius: 16px; text-align: center; border: 1px solid #e3d9cf;">
+            <p style="font-size: 1.05rem; color: #5a4c3e; margin-bottom: 0.8rem;">
+                Quer se aprofundar no seu tipo e nos caminhos de crescimento?
+            </p>
+            <a href="vendas/index.html"
+               style="display: inline-block; background: #713f12; color: #f5efe6;
+                      padding: 0.7rem 2.2rem; border-radius: 40px; text-decoration: none;
+                      font-family: inherit; font-size: 1rem; transition: 0.2s;"
+               onmouseover="this.style.background='#5a300e'; this.style.transform='translateY(-1px)'"
+               onmouseout="this.style.background='#713f12'; this.style.transform='translateY(0)'">
+                Conheça o curso Eneagrama · Caminho Interior
+            </a>
+            <p style="font-size: 0.85rem; color: #8f7a66; margin-top: 0.6rem; margin-bottom: 0;">
+                Uma aula magna gratuita, sem compromisso.
+            </p>
+        </div>
+    `;
+}
+
 
 // ==============================================================
 // 9. INICIALIZAÇÃO
