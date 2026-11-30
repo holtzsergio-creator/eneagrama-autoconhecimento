@@ -522,6 +522,7 @@ function exibirDetalheCatalogo(id) {
             <p style="margin-top: 1rem; font-style: italic; color: #6f5f4e;">
                 🌱 Caminho espiritual: cultivar a ${tipo.virtude.toLowerCase()} e transmutar o ${tipo.vicio.toLowerCase()}.
             </p>
+            ${gerarCTA()}
         </div>
     `;
     container.scrollIntoView({ behavior: 'smooth', block: 'start' });
