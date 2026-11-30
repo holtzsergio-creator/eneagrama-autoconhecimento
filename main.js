@@ -529,7 +529,7 @@ function exibirDetalheCatalogo(id) {
 
 
 // ==============================================================
-// FORMULÁRIO DE CONTATO (no rodapé)
+// 7. FORMULÁRIO DE CONTATO (no rodapé)
 // ==============================================================
 
 function enviarContato(e) {
@@ -579,8 +579,9 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     });
 });
 
+
 // ==============================================================
-// FUNÇÃO PARA EXPANDIR/RECOLHER A SEÇÃO "SOBRE"
+// 9. FUNÇÃO PARA EXPANDIR/RECOLHER A SEÇÃO "SOBRE"
 // ==============================================================
 
 function toggleSobre() {
@@ -589,7 +590,6 @@ function toggleSobre() {
     
     if (div.style.display === 'none' || div.style.display === '') {
         div.style.display = 'block';
-        // Scroll suave para a seção
         setTimeout(() => {
             div.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
@@ -598,8 +598,9 @@ function toggleSobre() {
     }
 }
 
+
 // ==============================================================
-// CTA PARA A PÁGINA DE VENDAS
+// 10. CTA PARA A PÁGINA DE VENDAS
 // ==============================================================
 
 function gerarCTA() {
@@ -625,7 +626,7 @@ function gerarCTA() {
 
 
 // ==============================================================
-// 9. INICIALIZAÇÃO
+// 11. INICIALIZAÇÃO
 // ==============================================================
 
 document.addEventListener('DOMContentLoaded', function() {
