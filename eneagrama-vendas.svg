@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 300 300" width="220" height="220">
+    <!-- Estilos -->
+    <style>
+        .circulo { fill: none; stroke: #5a4c3e; stroke-width: 3; }
+        .triangulo { fill: none; stroke: #8B5A2B; stroke-width: 3; }
+        .hexagono { fill: none; stroke: #4A6B8A; stroke-width: 2.5; }
+        .seta { fill: none; stroke: #4A6B8A; stroke-width: 2.5; marker-end: url(#seta); }
+        .numero { font-family: 'Georgia', serif; font-size: 16px; fill: #3e3a36; font-weight: bold; text-anchor: middle; dominant-baseline: central; }
+        .ponto { fill: #b8a99a; stroke: #5a4c3e; stroke-width: 1.5; }
+        .tooltip-group { cursor: pointer; }
+        .tooltip-group:hover .ponto { fill: #8f7a66; }
+        .tooltip-group:hover .numero { fill: #5a4c3e; }
+    </style>
+
+    <!-- Definição da seta -->
+    <defs>
+        <marker id="seta" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+            <polygon points="0 0, 6 3, 0 6" fill="#4A6B8A"></polygon>
+        </marker>
+    </defs>
+
+    <!-- Círculo externo -->
+    <circle cx="0" cy="0" r="120" class="circulo"></circle>
+
+    <!-- Triângulo EQUILÁTERO (9-6-3) -->
+    <polygon points="0,-120  -103.92,60  103.92,60" class="triangulo"></polygon>
+
+    <!-- Hexágono irregular (1-4-2-8-5-7) -->
+    <polygon points="77.13,-91.93  41.04,112.76  118.18,-20.84  -77.13,-91.93  -41.04,112.76  -118.18,-20.84" class="hexagono"></polygon>
+
+    <!-- Setas do hexágono (1→4→2→8→5→7→1) -->
+    <line x1="77.13" y1="-91.93" x2="41.04" y2="112.76" class="seta"></line>
+    <line x1="41.04" y1="112.76" x2="118.18" y2="-20.84" class="seta"></line>
+    <line x1="118.18" y1="-20.84" x2="-77.13" y2="-91.93" class="seta"></line>
+    <line x1="-77.13" y1="-91.93" x2="-41.04" y2="112.76" class="seta"></line>
+    <line x1="-41.04" y1="112.76" x2="-118.18" y2="-20.84" class="seta"></line>
+    <line x1="-118.18" y1="-20.84" x2="77.13" y2="-91.93" class="seta"></line>
+
+    <!-- Tipo 1 -->
+    <g class="tooltip-group">
+        <title>Tipo 1: O Reformador · Virtude: Serenidade · Vício: Ira</title>
+        <circle cx="77.13" cy="-91.93" r="5" class="ponto"></circle>
+        <text x="77.13" y="-104" class="numero">1</text>
+    </g>
+
+    <!-- Tipo 2 -->
+    <g class="tooltip-group">
+        <title>Tipo 2: O Ajudador · Virtude: Humildade · Vício: Orgulho</title>
+        <circle cx="118.18" cy="-20.84" r="5" class="ponto"></circle>
+        <text x="118.18" y="-33" class="numero">2</text>
+    </g>
+
+    <!-- Tipo 3 -->
+    <g class="tooltip-group">
+        <title>Tipo 3: O Realizador · Virtude: Verdade · Vício: Engano</title>
+        <circle cx="103.92" cy="60" r="5" class="ponto"></circle>
+        <text x="103.92" y="72" class="numero">3</text>
+    </g>
+
+    <!-- Tipo 4 -->
+    <g class="tooltip-group">
+        <title>Tipo 4: O Romântico · Virtude: Equanimidade · Vício: Inveja</title>
+        <circle cx="41.04" cy="112.76" r="5" class="ponto"></circle>
+        <text x="41.04" y="127" class="numero">4</text>
+    </g>
+
+    <!-- Tipo 5 -->
+    <g class="tooltip-group">
+        <title>Tipo 5: O Observador · Virtude: Desapego · Vício: Avareza</title>
+        <circle cx="-41.04" cy="112.76" r="5" class="ponto"></circle>
+        <text x="-41.04" y="127" class="numero">5</text>
+    </g>
+
+    <!-- Tipo 6 -->
+    <g class="tooltip-group">
+        <title>Tipo 6: O Questionador · Virtude: Coragem · Vício: Medo</title>
+        <circle cx="-103.92" cy="60" r="5" class="ponto"></circle>
+        <text x="-103.92" y="72" class="numero">6</text>
+    </g>
+
+    <!-- Tipo 7 -->
+    <g class="tooltip-group">
+        <title>Tipo 7: O Entusiasta · Virtude: Sobriedade · Vício: Gula</title>
+        <circle cx="-118.18" cy="-20.84" r="5" class="ponto"></circle>
+        <text x="-118.18" y="-33" class="numero">7</text>
+    </g>
+
+    <!-- Tipo 8 -->
+    <g class="tooltip-group">
+        <title>Tipo 8: O Desafiador · Virtude: Inocência · Vício: Luxúria (excesso)</title>
+        <circle cx="-77.13" cy="-91.93" r="5" class="ponto"></circle>
+        <text x="-77.13" y="-104" class="numero">8</text>
+    </g>
+
+    <!-- Tipo 9 -->
+    <g class="tooltip-group">
+        <title>Tipo 9: O Pacificador · Virtude: Ação · Vício: Preguiça (acomodação)</title>
+        <circle cx="0" cy="-120" r="5" class="ponto"></circle>
+        <text x="0" y="-132" class="numero">9</text>
+    </g>
+
+</svg>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Eneagrama · Caminho Interior</title>
+    <meta name="description" content="Um curso de autoconhecimento e discernimento espiritual baseado no Eneagrama e na tradição dos Padres do Deserto.">
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* ============================================================
+           ESTILOS ESPECÍFICOS DA PÁGINA DE VENDAS
+           ============================================================ */
+
+        .vendas-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fffcf8;
+            padding: 2rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .vendas-container h1 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: #713f12;
+            text-align: center;
+            border-bottom: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .vendas-container .subtitulo {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #b89a7a;
+            margin-bottom: 2rem;
+        }
+
+        .secao {
+            margin: 2.5rem 0;
+        }
+
+        .secao h2 {
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #713f12;
+            margin-bottom: 1rem;
+        }
+
+        .secao p {
+            color: #5a4c3e;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .destaque {
+            background: #f8f3ed;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border-left: 6px solid #b89a7a;
+            margin: 1.5rem 0;
+        }
+
+        .lista-beneficios {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .lista-beneficios li {
+            background: #f8f3ed;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            color: #5a4c3e;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+        }
+
+        .lista-beneficios li::before {
+            content: "✓";
+            color: #713f12;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .btn-cta {
+            display: block;
+            width: fit-content;
+            margin: 2rem auto;
+            background: #713f12;
+            color: #f5efe6;
+            padding: 1rem 3rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            text-align: center;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-cta:hover {
+            background: #5a300e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-cta-secundario {
+            display: block;
+            width: fit-content;
+            margin: 1rem auto;
+            background: transparent;
+            color: #713f12;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            border: 1px solid #b89a7a;
+            text-decoration: none;
+            font-size: 1rem;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .btn-cta-secundario:hover {
+            background: #f8f3ed;
+        }
+
+        .para-quem {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .para-quem-item {
+            background: #f8f3ed;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+        }
+
+        .para-quem-item h3 {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #713f12;
+            margin-bottom: 0.5rem;
+        }
+
+        .para-quem-item p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .turma-fundadora {
+            background: #713f12;
+            color: #f5efe6;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2.5rem 0;
+            text-align: center;
+        }
+
+        .turma-fundadora h2 {
+            color: #f5efe6;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .turma-fundadora p {
+            color: #e3d9cf;
+            line-height: 1.8;
+        }
+
+        .turma-fundadora .btn-cta {
+            background: #f5efe6;
+            color: #713f12;
+        }
+
+        .turma-fundadora .btn-cta:hover {
+            background: #ede7e0;
+        }
+
+        .preco {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .preco .valor {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #713f12;
+        }
+
+        .preco .parcelamento {
+            font-size: 1rem;
+            color: #8f7a66;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e3d9cf;
+            padding-bottom: 1rem;
+        }
+
+        .faq-item h3 {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #713f12;
+            margin-bottom: 0.3rem;
+        }
+
+        .faq-item p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .footer-vendas {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e3d9cf;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8f7a66;
+        }
+
+        .footer-vendas a {
+            color: #6f5f4e;
+            text-decoration: none;
+        }
+
+        .footer-vendas a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .vendas-container {
+                padding: 1.2rem;
+            }
+            .para-quem {
+                grid-template-columns: 1fr;
+            }
+            .vendas-container h1 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="vendas-container">
+
+        <!-- ============================================================ -->
+        <!-- 1. HERO                                                      -->
+        <!-- ============================================================ -->
+        <h1>Curso Eneagrama · Caminho Interior</h1>
+        <p class="subtitulo">O mapa não basta. É preciso caminhar.</p>
+
+        <div style="text-align: center; margin: 1.5rem 0;">
+          <img src="../eneagrama-vendas.svg" alt="Símbolo do Eneagrama" width="180" style="max-width: 100%;">
+        </div>
+
+        <p style="text-align: center; font-size: 1.1rem; color: #5a4c3e;">
+            Um curso de autoconhecimento e discernimento espiritual, baseado na tradição dos Padres do Deserto e na compreensão cristã das virtudes e dos vícios.
+        </p>
+
+        <a href="https://pay.kiwify.com.br/VM8Nybz" class="btn-cta" target="_blank">
+            Quero fazer parte da Turma Fundadora
+        </a>
+
+        <!-- ============================================================ -->
+        <!-- 2. DOR                                                       -->
+        <!-- ============================================================ -->
+        <div class="secao">
+            <h2>Você já se viu no mapa. Mas o mapa não move ninguém.</h2>
+            <p>
+                Talvez você conheça esta experiência: reagir de forma automática a uma situação — uma explosão de ira, uma necessidade urgente de aprovação, um isolamento que parece mais seguro — e, depois, sentir uma culpa silenciosa, que não resolve nada, mas que também não passa.
+            </p>
+            <p>
+                Você quer entender por que age assim. Mas não quer apenas um rótulo. Não quer uma caixa com um nome. Você quer uma <strong>transformação real</strong>.
+            </p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 3. SOLUÇÃO                                                   -->
+        <!-- ============================================================ -->
+        <div class="secao">
+            <h2>O Eneagrama não é um retrato. É um caminho.</h2>
+            <p>
+                Muitos sistemas de personalidade fazem de você um retrato. Penduram um número na parede e dizem: "Este é você." E você fica preso no ponto de partida, justificando os próprios vícios com a frase "eu sou assim mesmo".
+            </p>
+            <p>
+                O Eneagrama, quando usado com seriedade, faz de você um caminhante. Ele mostra as <strong>setas de movimento</strong> — para onde você tende sob estresse e para onde pode crescer. Ele não descreve apenas quem você é; ele aponta para onde você pode ir.
+            </p>
+            <div class="destaque">
+                <p style="margin: 0; font-style: italic; color: #5a4c3e;">
+                    "Não combatemos os vícios. Alimentamos as virtudes."
+                </p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 4. O QUE VOCÊ VAI ENCONTRAR                                  -->
+        <!-- ============================================================ -->
+        <div class="secao">
+            <h2>O que você vai encontrar no curso</h2>
+            <ul class="lista-beneficios">
+                <li>Os 9 tipos do Eneagrama, com profundidade e clareza, para além do rótulo.</li>
+                <li>A compreensão das virtudes e dos vícios à luz da tradição cristã.</li>
+                <li>As setas de movimento (Lei do 7) e o Triângulo da Lei de Três (os 3 Centros de Inteligência).</li>
+                <li>Exercícios práticos de discernimento e cultivo das virtudes.</li>
+                <li>Acesso à ferramenta interativa do teste e da triagem rápida.</li>
+                <li>Um caminho de retorno à origem — não de combate a si mesmo.</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 5. PARA QUEM É                                               -->
+        <!-- ============================================================ -->
+        <div class="secao">
+            <h2>Para quem é este curso</h2>
+            <div class="para-quem">
+                <div class="para-quem-item">
+                    <h3>É para você que...</h3>
+                    <p>Já fez o teste, viu o seu número e sente que precisa de algo mais do que um rótulo.</p>
+                </div>
+                <div class="para-quem-item">
+                    <h3>É para você que...</h3>
+                    <p>Busca uma ferramenta de discernimento espiritual, não apenas de personalidade.</p>
+                </div>
+                <div class="para-quem-item">
+                    <h3>É para você que...</h3>
+                    <p>Quer aprender a alimentar as virtudes, em vez de combater os vícios com fúria.</p>
+                </div>
+                <div class="para-quem-item">
+                    <h3>Não é para você que...</h3>
+                    <p>Procura apenas um entretenimento de personalidade, sem compromisso com a transformação.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 6. TURMA FUNDADORA                                           -->
+        <!-- ============================================================ -->
+        <div class="turma-fundadora">
+            <h2>Turma Fundadora</h2>
+            <p>
+                Esta não é uma turma comum. É a primeira turma do curso — e, por isso, é especial.
+            </p>
+            <p>
+                Poucos alunos serão aceitos, e por uma razão: eu quero construir e aprimorar este curso junto com quem está verdadeiramente disposto. Quero ouvir as necessidades concretas de cada um, adaptar os conteúdos ao que o grupo realmente vive, acompanhar de perto o caminho de cada pessoa. Uma turma pequena permite isso; uma turma grande, não.
+            </p>
+            <p>
+                O maior benefício não é a condição especial: é a possibilidade de <strong>moldar o curso</strong> e de ser acompanhado de perto no seu caminho.
+            </p>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 7. OFERTA                                                    -->
+        <!-- ============================================================ -->
+        <div class="secao">
+            <h2>O investimento</h2>
+            <div class="preco">
+                <div class="valor">R$ [VALOR]</div>
+                <div class="parcelamento">ou em até [X]x de R$ [VALOR]</div>
+            </div>
+            <p style="text-align: center; color: #5a4c3e;">
+                Acesso imediato após a confirmação do pagamento. Garantia de [X] dias, com reembolso integral se o curso não fizer sentido para você.
+            </p>
+            <a href="https://pay.kiwify.com.br/VM8Nybz" class="btn-cta" target="_blank">
+                Quero fazer parte da Turma Fundadora
+            </a>
+            <a href="../index.html" class="btn-cta-secundario">
+                Ainda não fiz o teste gratuito
+            </a>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 8. FAQ CURTO                                                 -->
+        <!-- ============================================================ -->
+        <div class="secao">
+            <h2>Perguntas frequentes</h2>
+            <div class="faq-item">
+                <h3>O Eneagrama é compatível com a fé católica?</h3>
+                <p>Sim. O Eneagrama, em si, não é uma doutrina religiosa. É uma ferramenta de autoconhecimento. Neste curso, ele é lido à luz da tradição dos Padres do Deserto e da compreensão cristã das virtudes e dos vícios. Ele não substitui a graça, os sacramentos ou a direção espiritual; ele os auxilia.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Preciso saber o meu tipo para fazer o curso?</h3>
+                <p>Não. O curso começa pela introdução ao mapa e aos nove tipos. Se você já fez o teste no site, vai aproveitar ainda mais. Mas se não fez, o curso oferece o caminho completo.</p>
+            </div>
+            <div class="faq-item">
+                <h3>O Eneagrama não é uma forma de rotular as pessoas?</h3>
+                <p>Pode ser, se usado mal. É exatamente por isso que este curso insiste na diferença entre mapa e retrato. O Eneagrama descreve tendências, não define identidades. Ele mostra para onde você tende e para onde pode caminhar.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Qual é a diferença entre este curso e outros cursos de Eneagrama?</h3>
+                <p>A maioria dos cursos trata o Eneagrama como uma tipologia de personalidade. Este curso vai além: ele trata o Eneagrama como uma ferramenta de discernimento espiritual. O foco não é apenas saber o seu tipo, mas aprender a alimentar as virtudes e a caminhar de volta à origem.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Quanto tempo preciso dedicar por semana?</h3>
+                <p>O curso foi pensado para ser percorrido com calma. Cada módulo tem aulas curtas, e você pode assistir no seu ritmo. A sugestão é dedicar de [X] a [Y] minutos por dia, ou [Z] horas por semana. O importante não é a velocidade, mas a constância.</p>
+            </div>
+            <div class="faq-item">
+                <h3>E se eu não me adaptar ao curso? Há garantia?</h3>
+                <p>Sim. Você tem [X] dias de garantia. Se o curso não fizer sentido para você, basta pedir o reembolso, e devolvemos o valor integral. Sem burocracia, sem constrangimento.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 9. RODAPÉ                                                    -->
+        <!-- ============================================================ -->
+        <div class="footer-vendas">
+            <p style="margin-bottom: 0.5rem;">
+                ✉️ <a href="mailto:sergioholtz@duck.com">sergioholtz@duck.com</a>
+                &nbsp;·&nbsp;
+                🌿 <a href="https://github.com/holtzsergio-creator/eneagrama-autoconhecimento" target="_blank">GitHub</a>
+                &nbsp;·&nbsp;
+                <a href="../index.html">Voltar ao teste</a>
+            </p>
+            <p style="font-size: 0.85rem; color: #8f7a66;">
+                Baseado na tradição dos Padres do Deserto · Virtudes e vícios capitais
+            </p>
+            <p style="font-size: 0.8rem; color: #b8a99a; margin-top: 1rem;">
+                O Eneagrama descreve, não determina. Este curso é uma ferramenta de discernimento, não de diagnóstico. Não substitui o acompanhamento profissional ou espiritual, nem os sacramentos.
+            </p>
+        </div>
+
+    </div>
+</body>
+</html>
